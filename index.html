@@ -1,192 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trailmate — Where Outdoor People Connect</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F7F5F0;
-      color: #1A241E;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Outfit', sans-serif;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .card-enter {
-      animation: fadeSlideUp 0.25s ease-out forwards;
-    }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trailmate — Meet People Who Actually Go Outside</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #173B2E;
+    --forest-mid: #235342;
+    --forest-light: #E8F1ED;
+    --terracotta: #D96B43;
+    --terracotta-hover: #C25933;
+    --sand: #F7F5F0;
+    --card-bg: #FFFFFF;
+    --ink: #1A2420;
+    --muted: #5A6B64;
+  }
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--sand);
+    color: var(--ink);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .font-serif-display {
+    font-family: 'Fraunces', serif;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+
+  .hero-mesh {
+    background-color: #F7F5F0;
+    background-image:
+      radial-gradient(at 88% 12%, rgba(23, 59, 46, 0.09) 0px, transparent 52%),
+      radial-gradient(at 10% 82%, rgba(217, 107, 67, 0.09) 0px, transparent 50%),
+      radial-gradient(at 50% 45%, rgba(232, 241, 237, 0.85) 0px, transparent 65%);
+  }
+
+  .topo-pattern {
+    background-image: radial-gradient(#173B2E 0.65px, transparent 0.65px);
+    background-size: 22px 22px;
+    opacity: 0.04;
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  .animate-float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-animate {
+    animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .animate-pop {
+    animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Deck card swipe animations */
+  .deck-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .swipe-left {
+    transform: translateX(-125%) rotate(-12deg) !important;
+    opacity: 0 !important;
+  }
+  .swipe-right {
+    transform: translateX(125%) rotate(12deg) !important;
+    opacity: 0 !important;
+  }
+  .swipe-up {
+    transform: translateY(-110%) scale(0.92) !important;
+    opacity: 0 !important;
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-[#173B2E] selection:text-white">
+
+<!-- ===================================================================== -->
+<!-- 1. PUBLIC WEBSITE VIEW (DEFAULT LANDING EXPERIENCE)                   -->
+<!-- ===================================================================== -->
+<div id="websiteView" class="min-h-screen flex flex-col">
+
+  <!-- Sticky Website Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F7F5F0]/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
       <!-- Brand -->
-      <a href="#" onclick="switchTab('discover'); return false;" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-800 flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="compass" class="w-5 h-5"></i>
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-[#173B2E] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6-11 4.5 7 3.5-5 4 9H3z"/>
+          </svg>
         </div>
         <div>
-          <span class="font-display font-extrabold text-xl tracking-tight text-emerald-950">Trailmate</span>
-          <span class="hidden sm:inline-block ml-1.5 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Beta</span>
+          <span class="font-serif-display text-xl font-bold tracking-tight text-[#173B2E]">Trailmate</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8F1ED] text-[#173B2E]">Beta</span>
         </div>
       </a>
 
-      <!-- Center Navigation Tabs -->
-      <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl">
-        <button onclick="switchTab('discover')" id="nav-discover" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-white text-emerald-900 shadow-xs">
-          <i data-lucide="users" class="w-4 h-4"></i> Discover
-        </button>
-        <button onclick="switchTab('adventures')" id="nav-adventures" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-stone-600 hover:text-stone-900">
-          <i data-lucide="mountain" class="w-4 h-4"></i> Weekend Adventures
-          <span id="adv-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 font-bold">4</span>
-        </button>
-        <button onclick="switchTab('messages')" id="nav-messages" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-stone-600 hover:text-stone-900">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> Messages
-          <span id="msg-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-amber-500 text-white font-bold">2</span>
-        </button>
-        <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-stone-600 hover:text-stone-900">
-          <i data-lucide="shield-check" class="w-4 h-4"></i> My Profile & Safety
-        </button>
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A6B64]">
+        <a href="#how-it-works" class="hover:text-[#173B2E] transition">How It Works</a>
+        <a href="#live-trails" class="hover:text-[#173B2E] transition">Weekend Trails</a>
+        <a href="#safety" class="hover:text-[#173B2E] transition">Safety</a>
+        <a href="#membership" class="hover:text-[#173B2E] transition">Membership</a>
       </nav>
 
-      <!-- Right Actions -->
+      <!-- Website CTAs -->
       <div class="flex items-center gap-2.5">
-        <button onclick="openHowItWorks()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-emerald-900 px-3 py-2 rounded-lg hover:bg-stone-100 transition">
-          <i data-lucide="help-circle" class="w-4 h-4"></i> How It Works
+        <button onclick="openAuthModal('login')" class="hidden sm:inline-flex px-4 py-2 text-sm font-semibold text-[#173B2E] hover:bg-stone-200/60 rounded-full transition">
+          Log In
         </button>
-        <button onclick="openPostModal()" class="inline-flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Post Adventure</span>
+        <button onclick="enterWebApp('discover')" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#173B2E] hover:bg-[#235342] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          <span>Launch App</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Bottom-Style Subnav -->
-    <div class="md:hidden flex border-t border-stone-200 bg-white overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('discover')" id="mnav-discover" class="flex-1 py-2.5 text-xs font-semibold text-emerald-800 border-b-2 border-emerald-800 flex items-center justify-center gap-1">
-        <i data-lucide="users" class="w-3.5 h-3.5"></i> Discover
-      </button>
-      <button onclick="switchTab('adventures')" id="mnav-adventures" class="flex-1 py-2.5 text-xs font-semibold text-stone-500 flex items-center justify-center gap-1">
-        <i data-lucide="mountain" class="w-3.5 h-3.5"></i> Adventures
-      </button>
-      <button onclick="switchTab('messages')" id="mnav-messages" class="flex-1 py-2.5 text-xs font-semibold text-stone-500 flex items-center justify-center gap-1">
-        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chat
-      </button>
-      <button onclick="switchTab('profile')" id="mnav-profile" class="flex-1 py-2.5 text-xs font-semibold text-stone-500 flex items-center justify-center gap-1">
-        <i data-lucide="user" class="w-3.5 h-3.5"></i> Profile
-      </button>
     </div>
   </header>
 
-  <!-- Dismissible Hero Intro Banner -->
-  <div id="hero-banner" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white border-b border-emerald-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 uppercase tracking-wider">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Public First, Trail Second
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Skip the endless small talk. Meet over a trailhead coffee or bouldering session.</h1>
-        <p class="text-sm text-emerald-100/90 max-w-2xl">Verified outdoor profiles matched by sport, pace, and real weekend plans—built with live Trail Buddy safety check-ins.</p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="switchTab('adventures')" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
-          Browse Weekend Plans
-        </button>
-        <button onclick="document.getElementById('hero-banner').remove()" aria-label="Dismiss banner" class="p-2 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800/60 transition cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Hero Section -->
+  <section id="top" class="relative hero-mesh pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden border-b border-stone-200/70">
+    <div class="absolute inset-0 topo-pattern pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- ==================== TAB 1: DISCOVER ==================== -->
-    <section id="tab-discover" class="space-y-6">
-      <!-- Filter & View Controls -->
-      <div class="bg-white p-4 rounded-2xl border border-stone-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mr-1">Activity:</span>
-          <button onclick="setSportFilter('All')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-800 text-white cursor-pointer" data-sport="All">All Pursuits</button>
-          <button onclick="setSportFilter('Hiking')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer" data-sport="Hiking">🥾 Hiking</button>
-          <button onclick="setSportFilter('Bouldering')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer" data-sport="Bouldering">🧗 Bouldering</button>
-          <button onclick="setSportFilter('Trail Running')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer" data-sport="Trail Running">🏃 Trail Running</button>
-          <button onclick="setSportFilter('Camping')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer" data-sport="Camping">⛺ Camping</button>
-          <button onclick="setSportFilter('Cycling')" class="sport-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer" data-sport="Cycling">🚵 Gravel / MTB</button>
-        </div>
-
-        <div class="flex items-center justify-between sm:justify-end gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-stone-100">
-          <select id="pace-filter" onchange="renderDiscover()" class="text-xs font-semibold bg-stone-100 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700">
-            <option value="All">Any Pace / Level</option>
-            <option value="Casual & Scenic">Casual & Scenic</option>
-            <option value="Steady & Moderate">Steady & Moderate</option>
-            <option value="Fast & Vertical">Fast & Vertical</option>
-          </select>
-
-          <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200">
-            <button onclick="setDiscoverMode('grid')" id="mode-grid" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-emerald-900 shadow-2xs flex items-center gap-1 cursor-pointer">
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Grid
-            </button>
-            <button onclick="setDiscoverMode('deck')" id="mode-deck" class="px-3 py-1 rounded-lg text-xs font-semibold text-stone-600 flex items-center gap-1 cursor-pointer">
-              <i data-lucide="layers" class="w-3.5 h-3.5"></i> Deck
-            </button>
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 shadow-xs text-xs font-semibold text-[#173B2E]">
+            <span class="w-2 h-2 rounded-full bg-[#D96B43] animate-pulse"></span>
+            <span>No endless small talk · Trailhead-first dating</span>
           </div>
-        </div>
-      </div>
 
-      <!-- Discover Profiles Container -->
-      <div id="discover-container"></div>
-    </section>
+          <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.45rem] font-bold text-[#173B2E] leading-[1.09] tracking-tight">
+            Meet people who <span class="italic font-normal text-[#D96B43]">actually</span> spend their weekends outside.
+          </h1>
 
-    <!-- ==================== TAB 2: WEEKEND ADVENTURES ==================== -->
-    <section id="tab-adventures" class="hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <!-- Sticky Filter Sidebar -->
-        <aside class="lg:col-span-1 space-y-4">
-          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-5 sticky top-24">
-            <div class="flex items-center justify-between">
-              <h2 class="font-bold text-base text-stone-900">Filter Plans</h2>
-              <button onclick="resetAdvFilters()" class="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer">Reset</button>
-            </div>
+          <p class="text-base sm:text-lg text-[#5A6B64] max-w-2xl leading-relaxed">
+            Skip the three-year-old summit selfie and endless “hey, how’s your week?” chats. Match by trail pace, climbing grade, and weekend availability—then pitch a public trailhead coffee or morning loop in one tap.
+          </p>
 
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Day</label>
-              <select id="adv-day-filter" onchange="renderAdventures()" class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 font-medium">
-                <option value="All">All Upcoming Days</option>
-                <option value="Saturday">This Saturday</option>
-                <option value="Sunday">This Sunday</option>
-                <option value="Weekday">Weekday Evening</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Difficulty</label>
-              <select id="adv-diff-filter" onchange="renderAdventures()" class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 font-medium">
-                <option value="All">All Levels</option>
-                <option value="Easy / Beginner">Easy / Beginner</option>
-                <option value="Moderate">Moderate</option>
-                <option value="Challenging">Challenging</option>
-              </select>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 space-y-1.5">
-              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                <i data-lucide="coffee" class="w-4 h-4"></i> Public Meetup Rule
-              </div>
-              <p class="text-xs text-amber-800 leading-relaxed">
-                All first-time Adventure Proposals start at a public trailhead cafe, climbing gym lobby
+          <!-- Primary Action Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <button onclick="openAuthModal('signup')" class="px-7 py-3.5 rounded-full bg-[#D96B43] hover:bg-[#C25933] text-white font-semibold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Create Free Profile</span>
+              <svg class="w-4 h-4" fill="none" stroke
