@@ -5,181 +5,492 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trailmate — Meet People Who Actually Go Outside</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --forest: #173B2E;
-    --forest-mid: #235342;
-    --forest-light: #E8F1ED;
-    --terracotta: #D96B43;
-    --terracotta-hover: #C25933;
-    --sand: #F7F5F0;
-    --card-bg: #FFFFFF;
-    --ink: #1A2420;
-    --muted: #5A6B64;
-  }
-
-  * {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--sand);
-    color: var(--ink);
-    margin: 0;
-    overflow-x: hidden;
-  }
-
-  .font-serif-display {
-    font-family: 'Fraunces', serif;
-  }
-
-  /* Custom scrollbars */
-  ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
-    border-radius: 99px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #94A3B8;
-  }
-
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F7F5F0; color: #1A2420; margin: 0; }
+  .font-serif-display { font-family: 'Fraunces', serif; }
   .hero-mesh {
     background-color: #F7F5F0;
     background-image:
       radial-gradient(at 88% 12%, rgba(23, 59, 46, 0.09) 0px, transparent 52%),
-      radial-gradient(at 10% 82%, rgba(217, 107, 67, 0.09) 0px, transparent 50%),
-      radial-gradient(at 50% 45%, rgba(232, 241, 237, 0.85) 0px, transparent 65%);
-  }
-
-  .topo-pattern {
-    background-image: radial-gradient(#173B2E 0.65px, transparent 0.65px);
-    background-size: 22px 22px;
-    opacity: 0.04;
-  }
-
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
-  }
-  .animate-float-slow {
-    animation: floatSlow 5.5s ease-in-out infinite;
-  }
-
-  @keyframes modalPop {
-    from { opacity: 0; transform: scale(0.95) translateY(10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  .modal-animate {
-    animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  @keyframes popIn {
-    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  .animate-pop {
-    animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  /* Deck card swipe animations */
-  .deck-card {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  }
-  .swipe-left {
-    transform: translateX(-125%) rotate(-12deg) !important;
-    opacity: 0 !important;
-  }
-  .swipe-right {
-    transform: translateX(125%) rotate(12deg) !important;
-    opacity: 0 !important;
-  }
-  .swipe-up {
-    transform: translateY(-110%) scale(0.92) !important;
-    opacity: 0 !important;
+      radial-gradient(at 10% 82%, rgba(217, 107, 67, 0.09) 0px, transparent 50%);
   }
 </style>
 </head>
-<body class="antialiased selection:bg-[#173B2E] selection:text-white">
+<body class="antialiased">
 
 <!-- ===================================================================== -->
-<!-- 1. PUBLIC WEBSITE VIEW (DEFAULT LANDING EXPERIENCE)                   -->
+<!-- 1. PUBLIC WEBSITE VIEW                                                -->
 <!-- ===================================================================== -->
 <div id="websiteView" class="min-h-screen flex flex-col">
-
-  <!-- Sticky Website Navigation -->
-  <header class="sticky top-0 z-40 bg-[#F7F5F0]/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
-      <!-- Brand -->
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-[#173B2E] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6-11 4.5 7 3.5-5 4 9H3z"/>
-          </svg>
-        </div>
-        <div>
-          <span class="font-serif-display text-xl font-bold tracking-tight text-[#173B2E]">Trailmate</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8F1ED] text-[#173B2E]">Beta</span>
-        </div>
+  <header class="sticky top-0 z-40 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#173B2E] flex items-center justify-center text-white font-bold">▲</div>
+        <span class="font-serif-display text-xl font-bold text-[#173B2E]">Trailmate</span>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A6B64]">
-        <a href="#how-it-works" class="hover:text-[#173B2E] transition">How It Works</a>
-        <a href="#live-trails" class="hover:text-[#173B2E] transition">Weekend Trails</a>
-        <a href="#safety" class="hover:text-[#173B2E] transition">Safety</a>
-        <a href="#membership" class="hover:text-[#173B2E] transition">Membership</a>
-      </nav>
-
-      <!-- Website CTAs -->
       <div class="flex items-center gap-2.5">
-        <button onclick="openAuthModal('login')" class="hidden sm:inline-flex px-4 py-2 text-sm font-semibold text-[#173B2E] hover:bg-stone-200/60 rounded-full transition">
+        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-semibold text-[#173B2E] hover:bg-stone-200/70 rounded-full cursor-pointer">
           Log In
         </button>
-        <button onclick="enterWebApp('discover')" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#173B2E] hover:bg-[#235342] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
-          <span>Launch App</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-          </svg>
+        <button type="button" onclick="openAuthModal('signup')" class="px-5 py-2.5 rounded-full bg-[#173B2E] hover:bg-[#235342] text-white text-sm font-semibold cursor-pointer">
+          Join Free
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="relative hero-mesh pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden border-b border-stone-200/70">
-    <div class="absolute inset-0 topo-pattern pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+  <section id="top" class="hero-mesh pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-stone-200 flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#173B2E]">
+          <span class="w-2 h-2 rounded-full bg-[#D96B43]"></span>
+          <span>Live Community · Trailhead-First Dating</span>
+        </div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#173B2E] leading-tight">
+          Meet people who <span class="italic font-normal text-[#D96B43]">actually</span> spend their weekends outside.
+        </h1>
+        <p class="text-base sm:text-lg text-[#5A6B64] max-w-2xl">
+          Create your profile, post a weekend hike or bouldering session, and pitch a public trailhead coffee meetup in one tap.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <button type="button" onclick="openAuthModal('signup')" class="px-7 py-3.5 rounded-full bg-[#D96B43] hover:bg-[#C25933] text-white font-semibold text-base shadow-md cursor-pointer">
+            Create Free Account →
+          </button>
+          <button type="button" onclick="openAuthModal('login')" class="px-6 py-3.5 rounded-full bg-white hover:bg-stone-100 text-[#173B2E] border border-stone-300 font-semibold text-base cursor-pointer">
+            Member Sign In
+          </button>
+        </div>
+      </div>
 
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 shadow-xs text-xs font-semibold text-[#173B2E]">
-            <span class="w-2 h-2 rounded-full bg-[#D96B43] animate-pulse"></span>
-            <span>No endless small talk · Trailhead-first dating</span>
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden max-w-md mx-auto">
+          <div class="relative h-64">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80" alt="Hiker" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-5 text-white">
+              <h3 class="font-serif-display text-2xl font-bold">Maya, 28</h3>
+              <p class="text-xs text-white/85">Hiking · Steady 5 km/h</p>
+            </div>
           </div>
+          <div class="p-5 space-y-3">
+            <p class="text-sm text-[#1A2420] bg-[#F7F5F0] p-3.5 rounded-2xl">“7:30 AM ridge loop, followed by coffee at the trailhead.”</p>
+            <button type="button" onclick="openAuthModal('signup')" class="w-full py-2.5 rounded-xl bg-[#173B2E] text-white text-sm font-semibold cursor-pointer">
+              Sign Up to Connect
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-          <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.45rem] font-bold text-[#173B2E] leading-[1.09] tracking-tight">
-            Meet people who <span class="italic font-normal text-[#D96B43]">actually</span> spend their weekends outside.
-          </h1>
+<!-- ===================================================================== -->
+<!-- 2. LIVE WEB APP VIEW                                                  -->
+<!-- ===================================================================== -->
+<div id="webAppView" class="hidden min-h-screen flex-col bg-[#F7F5F0]">
+  <header class="sticky top-0 z-40 bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <span class="font-serif-display text-lg font-bold text-[#173B2E]">▲ Trailmate</span>
 
-          <p class="text-base sm:text-lg text-[#5A6B64] max-w-2xl leading-relaxed">
-            Skip the three-year-old summit selfie and endless “hey, how’s your week?” chats. Match by trail pace, climbing grade, and weekend availability—then pitch a public trailhead coffee or morning loop in one tap.
-          </p>
+      <nav class="flex items-center bg-[#F7F5F0] p-1 rounded-full border border-stone-200">
+        <button type="button" onclick="switchAppTab('discover')" id="tabBtn-discover" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#173B2E] text-white cursor-pointer">Discover</button>
+        <button type="button" onclick="switchAppTab('adventures')" id="tabBtn-adventures" class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#5A6B64] cursor-pointer">Adventures</button>
+        <button type="button" onclick="switchAppTab('messages')" id="tabBtn-messages" class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#5A6B64] cursor-pointer">Messages</button>
+        <button type="button" onclick="switchAppTab('profile')" id="tabBtn-profile" class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#5A6B64] cursor-pointer">Profile</button>
+      </nav>
 
-          <!-- Primary Action Row -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <button onclick="openAuthModal('signup')" class="px-7 py-3.5 rounded-full bg-[#D96B43] hover:bg-[#C25933] text-white font-semibold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-              <span>Create Free Profile</span>
-              <svg class="w-4 h-4" fill="none" stroke
-                const SUPABASE_URL = "https://wovhstxueyonihxsgoao.supabase.co/rest/v1/";
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openPostAdventureModal()" class="px-3 py-1.5 rounded-full bg-[#D96B43] text-white text-xs font-semibold cursor-pointer">+ Post Plan</button>
+        <button type="button" onclick="signOutUser()" class="px-3 py-1.5 rounded-full bg-stone-100 text-xs font-semibold text-[#173B2E] cursor-pointer">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- DISCOVER -->
+    <section id="appTab-discover" class="space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
+        <span class="text-sm font-bold text-[#173B2E]">Local Outdoor Members</span>
+        <button type="button" onclick="loadRealProfiles()" class="text-xs font-semibold text-[#173B2E] underline cursor-pointer">↻ Refresh</button>
+      </div>
+      <div id="discoverGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ADVENTURES -->
+    <section id="appTab-adventures" class="hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
+        <span class="text-sm font-bold text-[#173B2E]">Weekend Adventures Board</span>
+        <button type="button" onclick="openPostAdventureModal()" class="px-4 py-2 rounded-xl bg-[#173B2E] text-white text-xs font-semibold cursor-pointer">+ Post Adventure</button>
+      </div>
+      <div id="adventuresList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="appTab-messages" class="hidden">
+      <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
+        <div class="md:col-span-4 border-r border-stone-200">
+          <div class="p-4 border-b border-stone-200 font-bold text-sm text-[#173B2E]">Members</div>
+          <div id="matchList" class="divide-y divide-stone-100"></div>
+        </div>
+        <div class="md:col-span-8 flex flex-col bg-[#F7F5F0]/50">
+          <div id="chatHeader" class="p-4 bg-white border-b border-stone-200 text-sm font-bold text-[#173B2E]">Select a member to chat</div>
+          <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px]"></div>
+          <form onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-stone-200 flex gap-2">
+            <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#F7F5F0] border border-stone-200 text-sm">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#173B2E] text-white text-sm font-semibold cursor-pointer">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="appTab-profile" class="hidden max-w-xl mx-auto bg-white p-6 rounded-3xl border border-stone-200 space-y-4">
+      <h2 class="font-serif-display text-2xl font-bold text-[#173B2E]">Your Profile</h2>
+      <p id="profEmailDisplay" class="text-xs text-[#5A6B64]"></p>
+      <input id="profNameInput" type="text" placeholder="Display Name & Age" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+      <input id="profCityInput" type="text" placeholder="City" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+      <select id="profSportInput" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+        <option value="Hiking">Hiking</option>
+        <option value="Bouldering">Bouldering</option>
+        <option value="Trail Running">Trail Running</option>
+        <option value="Camping">Camping</option>
+      </select>
+      <textarea id="profPitchInput" rows="2" placeholder="Ideal first trail pitch..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+      <button type="button" onclick="saveMyProfile()" class="px-6 py-2.5 rounded-full bg-[#173B2E] text-white text-sm font-semibold cursor-pointer">Save Profile</button>
+    </section>
+  </main>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 3. AUTH MODAL (LOGIN / SIGNUP)                                        -->
+<!-- ===================================================================== -->
+<div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+    <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold cursor-pointer">✕</button>
+
+    <div class="flex gap-2 mb-5 bg-[#F7F5F0] p-1 rounded-full">
+      <button type="button" id="authTabSignup" onclick="switchAuthMode('signup')" class="flex-1 py-1.5 rounded-full text-xs font-bold bg-[#173B2E] text-white cursor-pointer">Create Account</button>
+      <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" class="flex-1 py-1.5 rounded-full text-xs font-bold text-[#5A6B64] cursor-pointer">Log In</button>
+    </div>
+
+    <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-[#173B2E] mb-1">Email</label>
+        <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#173B2E] mb-1">Password (min 6 chars)</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+      </div>
+
+      <div id="signupExtraFields" class="space-y-3 pt-1">
+        <div>
+          <label class="block text-xs font-bold text-[#173B2E] mb-1">Display Name & Age</label>
+          <input id="authDisplayName" type="text" placeholder="e.g. Alex, 29" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="authCity" type="text" value="Bochum" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          <select id="authSport" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <option value="Hiking">Hiking</option>
+            <option value="Bouldering">Bouldering</option>
+            <option value="Trail Running">Trail Running</option>
+            <option value="Camping">Camping</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="authErrorMsg" class="hidden text-xs text-red-600 font-semibold bg-red-50 p-2.5 rounded-xl"></p>
+
+      <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-full bg-[#D96B43] hover:bg-[#C25933] text-white font-semibold text-sm cursor-pointer">
+        Create Free Account
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Post Adventure Modal -->
+<div id="postAdvModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+    <button type="button" onclick="closePostAdventureModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold cursor-pointer">✕</button>
+    <h3 class="font-serif-display text-xl font-bold text-[#173B2E]">Post Weekend Adventure</h3>
+    <form onsubmit="submitNewAdventure(event)" class="mt-4 space-y-3">
+      <input id="newAdvTitle" type="text" required placeholder="Title (e.g. Saturday Ridge Hike)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+      <div class="grid grid-cols-2 gap-2">
+        <select id="newAdvSport" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+          <option value="Hiking">Hiking</option>
+          <option value="Bouldering">Bouldering</option>
+          <option value="Trail Running">Trail Running</option>
+          <option value="Camping">Camping</option>
+        </select>
+        <input id="newAdvTime" type="text" required value="Saturday · 09:30" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm">
+      </div>
+      <textarea id="newAdvDesc" rows="2" required placeholder="Public trailhead meetup spot & pace..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+      <button type="submit" class="w-full py-2.5 rounded-full bg-[#173B2E] text-white font-semibold text-sm cursor-pointer">Publish Live</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://wovhstxueyonihxsgoao.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_mgjhmtjfzUCn32ZdprdcEA_5nZ-TgjN";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let sb = null;
+  try {
+    if (window.supabase) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+  } catch (err) {
+    console.error("Supabase init error:", err);
+  }
+
+  let currentUser = null;
+  let myProfile = null;
+  let allProfiles = [];
+  let activeChatRecipient = null;
+  let authMode = "signup";
+
+  function openAuthModal(mode) {
+    switchAuthMode(mode || "login");
+    document.getElementById("authErrorMsg").classList.add("hidden");
+    document.getElementById("authModal").classList.remove("hidden");
+  }
+
+  function closeAuthModal() {
+    document.getElementById("authModal").classList.add("hidden");
+  }
+
+  function switchAuthMode(mode) {
+    authMode = mode;
+    const isSignup = mode === "signup";
+    document.getElementById("signupExtraFields").classList.toggle("hidden", !isSignup);
+    document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Free Account" : "Log In";
+    document.getElementById("authTabSignup").className = isSignup
+      ? "flex-1 py-1.5 rounded-full text-xs font-bold bg-[#173B2E] text-white cursor-pointer"
+      : "flex-1 py-1.5 rounded-full text-xs font-bold text-[#5A6B64] cursor-pointer";
+    document.getElementById("authTabLogin").className = !isSignup
+      ? "flex-1 py-1.5 rounded-full text-xs font-bold bg-[#173B2E] text-white cursor-pointer"
+      : "flex-1 py-1.5 rounded-full text-xs font-bold text-[#5A6B64] cursor-pointer";
+  }
+
+  async function handleAuthSubmit(e) {
+    e.preventDefault();
+    const errEl = document.getElementById("authErrorMsg");
+    errEl.classList.add("hidden");
+
+    if (!sb) {
+      errEl.textContent = "Could not connect to Supabase. Check your browser console.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    if (authMode === "signup") {
+      const displayName = document.getElementById("authDisplayName").value.trim() || email.split("@")[0];
+      const city = document.getElementById("authCity").value.trim() || "Bochum";
+      const sport = document.getElementById("authSport").value;
+
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (data.user) {
+        currentUser = data.user;
+        await sb.from("profiles").upsert({
+          id: data.user.id,
+          display_name: displayName,
+          city: city,
+          primary_sport: sport
+        });
+        closeAuthModal();
+        await enterLiveApp();
+      }
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove("hidden");
+        return;
+      }
+      currentUser = data.user;
+      closeAuthModal();
+      await enterLiveApp();
+    }
+  }
+
+  async function signOutUser() {
+    if (sb) await sb.auth.signOut();
+    currentUser = null;
+    document.getElementById("webAppView").classList.add("hidden");
+    document.getElementById("websiteView").classList.remove("hidden");
+  }
+
+  async function enterLiveApp() {
+    document.getElementById("websiteView").classList.add("hidden");
+    const appEl = document.getElementById("webAppView");
+    appEl.classList.remove("hidden");
+    appEl.classList.add("flex");
+
+    await loadMyProfile();
+    await loadRealProfiles();
+    await loadRealAdventures();
+  }
+
+  function switchAppTab(tab) {
+    ["discover", "adventures", "messages", "profile"].forEach(t => {
+      document.getElementById("appTab-" + t).classList.add("hidden");
+      const b = document.getElementById("tabBtn-" + t);
+      b.classList.remove("bg-[#173B2E]", "text-white");
+      b.classList.add("text-[#5A6B64]");
+    });
+    document.getElementById("appTab-" + tab).classList.remove("hidden");
+    const active = document.getElementById("tabBtn-" + tab);
+    active.classList.add("bg-[#173B2E]", "text-white");
+    active.classList.remove("text-[#5A6B64]");
+  }
+
+  async function loadMyProfile() {
+    if (!sb || !currentUser) return;
+    const { data } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+    if (data) {
+      myProfile = data;
+      document.getElementById("profEmailDisplay").textContent = "Signed in as " + currentUser.email;
+      document.getElementById("profNameInput").value = data.display_name || "";
+      document.getElementById("profCityInput").value = data.city || "";
+      document.getElementById("profSportInput").value = data.primary_sport || "Hiking";
+      document.getElementById("profPitchInput").value = data.pitch || "";
+    }
+  }
+
+  async function saveMyProfile() {
+    if (!sb || !currentUser) return;
+    await sb.from("profiles").upsert({
+      id: currentUser.id,
+      display_name: document.getElementById("profNameInput").value.trim(),
+      city: document.getElementById("profCityInput").value.trim(),
+      primary_sport: document.getElementById("profSportInput").value,
+      pitch: document.getElementById("profPitchInput").value.trim()
+    });
+    alert("Profile saved!");
+    await loadRealProfiles();
+  }
+
+  async function loadRealProfiles() {
+    if (!sb) return;
+    const { data } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+    allProfiles = (data || []).filter(p => p.id !== currentUser?.id);
+
+    const grid = document.getElementById("discoverGrid");
+    if (allProfiles.length === 0) {
+      grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-3xl text-center text-sm text-[#5A6B64]">No other members yet. Sign up with a second test account in an Incognito window to test matching!</div>`;
+    } else {
+      grid.innerHTML = allProfiles.map(p => `
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 space-y-3">
+          <h3 class="font-serif-display text-xl font-bold text-[#173B2E]">${p.display_name}</h3>
+          <p class="text-xs text-[#5A6B64]">${p.city} · ${p.primary_sport}</p>
+          <p class="text-xs bg-[#F7F5F0] p-3 rounded-xl">“${p.pitch || 'Up for a weekend trail coffee!'}”</p>
+          <button type="button" onclick="openChatWith('${p.id}')" class="w-full py-2.5 rounded-xl bg-[#173B2E] text-white text-xs font-semibold cursor-pointer">Message →</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("matchList").innerHTML = allProfiles.map(p => `
+      <button type="button" onclick="openChatWith('${p.id}')" class="w-full text-left p-4 hover:bg-stone-50 text-sm font-bold text-[#173B2E] cursor-pointer">${p.display_name}</button>
+    `).join("");
+  }
+
+  function openPostAdventureModal() { document.getElementById("postAdvModal").classList.remove("hidden"); }
+  function closePostAdventureModal() { document.getElementById("postAdvModal").classList.add("hidden"); }
+
+  async function submitNewAdventure(e) {
+    e.preventDefault();
+    if (!sb || !currentUser) return;
+    await sb.from("adventures").insert({
+      host_id: currentUser.id,
+      host_name: myProfile?.display_name || currentUser.email.split("@")[0],
+      sport: document.getElementById("newAdvSport").value,
+      time_label: document.getElementById("newAdvTime").value.trim(),
+      title: document.getElementById("newAdvTitle").value.trim(),
+      description: document.getElementById("newAdvDesc").value.trim()
+    });
+    closePostAdventureModal();
+    switchAppTab("adventures");
+    await loadRealAdventures();
+  }
+
+  async function loadRealAdventures() {
+    if (!sb) return;
+    const { data } = await sb.from("adventures").select("*").order("created_at", { ascending: false });
+    const listEl = document.getElementById("adventuresList");
+    if (!data || data.length === 0) {
+      listEl.innerHTML = `<div class="col-span-full bg-white p-8 rounded-3xl text-center text-sm text-[#5A6B64]">No adventures posted yet.</div>`;
+      return;
+    }
+    listEl.innerHTML = data.map(a => `
+      <div class="bg-white rounded-3xl p-6 border border-stone-200 space-y-2">
+        <div class="text-xs font-bold text-[#D96B43]">${a.sport} · ${a.time_label}</div>
+        <h3 class="font-serif-display text-xl font-bold text-[#173B2E]">${a.title}</h3>
+        <p class="text-sm text-[#5A6B64]">${a.description}</p>
+        <div class="text-xs font-semibold text-[#173B2E] pt-2">Hosted by ${a.host_name}</div>
+      </div>
+    `).join("");
+  }
+
+  async function openChatWith(userId) {
+    activeChatRecipient = allProfiles.find(p => p.id === userId);
+    if (!activeChatRecipient) return;
+    switchAppTab("messages");
+    document.getElementById("chatHeader").textContent = "Chat with " + activeChatRecipient.display_name;
+    await loadChatThread();
+  }
+
+  async function loadChatThread() {
+    if (!sb || !currentUser || !activeChatRecipient) return;
+    const { data } = await sb
+      .from("messages")
+      .select("*")
+      .or(`and(sender_id.eq.${currentUser.id},recipient_id.eq.${activeChatRecipient.id}),and(sender_id.eq.${activeChatRecipient.id},recipient_id.eq.${currentUser.id})`)
+      .order("created_at", { ascending: true });
+
+    const feed = document.getElementById("chatMessages");
+    feed.innerHTML = (data || []).map(m => {
+      const isMe = m.sender_id === currentUser.id;
+      return isMe
+        ? `<div class="flex justify-end"><div class="px-4 py-2 rounded-2xl bg-[#173B2E] text-white text-sm">${m.body}</div></div>`
+        : `<div class="flex justify-start"><div class="px-4 py-2 rounded-2xl bg-white border border-stone-200 text-sm">${m.body}</div></div>`;
+    }).join("");
+  }
+
+  async function sendChatMessage(e) {
+    e.preventDefault();
+    if (!sb || !currentUser || !activeChatRecipient) return;
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    await sb.from("messages").insert({
+      sender_id: currentUser.id,
+      sender_name: myProfile?.display_name || "Member",
+      recipient_id: activeChatRecipient.id,
+      body: text
+    });
+    await loadChatThread();
+  }
+
+  (async function checkExistingSession() {
+    if (!sb) return;
+    const { data: { session } } = await sb.auth.getSession();
+    if (session?.user) {
+      currentUser = session.user;
+      await enterLiveApp();
+    }
+  })();
+</script>
+</body>
+</html>
